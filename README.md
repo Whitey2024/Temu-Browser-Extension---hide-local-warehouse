@@ -1,35 +1,60 @@
-# Temu-Browser-Extension---hide-local-warehouse
-Here’s a ready-to-install browser extension that hides Temu product cards labeled “Local Warehouse” (and common variants like “Local”). 
+# Temu Hide Local Warehouse
 
-What it does
+A lightweight browser extension for **Brave** (and other Chromium browsers) that automatically hides product listings on Temu.com labeled **"Local Warehouse"** or **"Local"**.
 
-Scans product listings on *.temu.com
-Hides any card that contains “Local Warehouse”, “Local”, or several localized equivalents
-Works with infinite scroll and dynamically loaded results (MutationObserver)
-Simple on/off toggle in the popup
-No tracking, no external requests, Manifest V3
+## Features
 
-/home/workdir/artifacts/temu-hide-local-warehouse/
+- Detects and hides cards that contain “Local Warehouse”, “Local”, and several localized variants
+- Works with infinite scroll and dynamically loaded results (MutationObserver)
+- Simple on/off toggle in the extension popup
+- No tracking, no analytics, no external requests
+- Manifest V3
+
+## Install in Brave (or Chrome / Edge / Chromium)
+
+1. Download or copy the entire `temu-hide-local-warehouse` folder to your computer.
+2. Open Brave and go to:  
+   `brave://extensions/`  
+   (or `chrome://extensions/` in Chrome)
+3. Turn on **Developer mode** (top-right toggle).
+4. Click **Load unpacked**.
+5. Select the `temu-hide-local-warehouse` folder (the one that contains `manifest.json`).
+6. The extension should now appear in your toolbar. Pin it if you like.
+7. Visit any Temu page (`*.temu.com`). Local Warehouse items will be hidden automatically.
+
+## Usage
+
+- Filtering is **on by default**.
+- Click the extension icon → toggle “Filtering enabled” to pause or resume.
+- After toggling, you may need to refresh the Temu tab for the change to take full effect on already-loaded cards.
+
+## Notes & limitations
+
+- Detection is based on the text labels Temu shows on product cards (“Local Warehouse”, “Local”, etc.). It does **not** verify the actual shipping origin.
+- Temu frequently changes CSS class names. This extension intentionally avoids brittle class selectors and relies on the visible text + reasonable parent containers, which is more resilient.
+- On some heavily dynamic pages a very brief flash of the local items can appear before they are hidden.
+- If Temu changes the exact badge wording in your region, you may need to update the patterns in `content.js`.
+
+## Files
+
+```
+temu-hide-local-warehouse/
 ├── manifest.json
-├── content.js
+├── content.js          # Main filtering logic
 ├── popup.html
 ├── popup.js
-├── icons/ (16/32/48/128)
+├── icons/
+│   ├── icon16.png
+│   ├── icon32.png
+│   ├── icon48.png
+│   └── icon128.png
 └── README.md
+```
 
-How to install in Brave
+## Uninstall
 
-Download the zip (or copy the folder) and extract it if needed.
-Open Brave → go to brave://extensions/
-Enable Developer mode (top-right toggle).
-Click Load unpacked.
-Select the temu-hide-local-warehouse folder (the one that contains manifest.json).
-Visit Temu. Local Warehouse items should disappear automatically.
+Go to `brave://extensions/`, find the extension, and click Remove.
 
-You can toggle filtering on/off by clicking the extension icon.
+---
 
-Notes
-
-Detection is based on the text badges Temu shows. It does not independently verify shipping origin.
-Temu frequently changes CSS class names, so the script deliberately avoids brittle class selectors and looks for the visible label text instead.
-If the badge wording changes in your region, you can edit the LOCAL_PATTERNS array near the top of content.js.
+Enjoy cleaner Temu results.
