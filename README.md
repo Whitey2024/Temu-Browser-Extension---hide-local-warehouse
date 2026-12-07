@@ -12,7 +12,7 @@ A lightweight browser extension for **Brave** (and other Chromium browsers) that
 
 ## Install in Brave (or Chrome / Edge / Chromium)
 
-1. Download or copy the entire `temu-hide-local-warehouse` folder to your computer.
+1. Download or copy the entire `temu-hide-local-warehouse` folder to your computer. (if you download individual files, place them in a folder called "temu-hide-local-warehouse", add icon files in a subfolder labeled "Icons"
 2. Open Brave and go to:  
    `brave://extensions/`  
    (or `chrome://extensions/` in Chrome)
